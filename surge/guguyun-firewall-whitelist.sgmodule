@@ -15,4 +15,4 @@ guguyun-fw-event = type=event,event-name=network-changed,script-path=https://raw
 guguyun-fw-panel = type=generic,script-path=https://raw.githubusercontent.com/shiyi11yi/PO1/main/scripts/guguyun-firewall-whitelist.js,timeout=60,argument="tokens={{{tokens}}}"
 
 [Panel]
-guguyun-fw = script-name=guguyun-fw-panel,title=咕咕云防火墙加白,content=点击刷新,update-interval=300
+guguyun-fw = script-name=guguyun-fw-panel,title="咕咕云 · 防火墙",content="等待更新 · 点击刷新",icon=shield.fill,icon-color=#007AFF,update-interval=300
