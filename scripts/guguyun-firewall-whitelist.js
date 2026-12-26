@@ -121,9 +121,41 @@ async function main() {
 
   console.log(title + "\n" + content);
 
+  const total = results.length;
+  const allSuccess = success === total;
+  const allFailed = success === 0;
+
+  const status = allSuccess
+    ? "加白成功"
+    : allFailed
+      ? "加白失败"
+      : "部分成功";
+
+  const color = allSuccess
+    ? "#34C759"
+    : allFailed
+      ? "#FF453A"
+      : "#FF9500";
+
+  const time = new Date().toLocaleTimeString("zh-CN", {
+    hour12: false
+  });
+
+  const panelContent = [
+    `${status} · ${success}/${total}`,
+    ...results.map(r =>
+      r.message
+        .replace(" ✅ ", "　")
+        .replace(" ❌ ", "　✕ ")
+    ),
+    `更新时间：${time}`
+  ].join("\n");
+
   $done({
-    title,
-    content
+    title: "咕咕云 · 防火墙",
+    content: panelContent,
+    icon: allSuccess ? "checkmark.shield.fill" : "exclamationmark.shield.fill",
+    "icon-color": color
   });
 }
 
